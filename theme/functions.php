@@ -213,6 +213,17 @@ function mrdemonwolf_register_service_cpt() {
 }
 add_action( 'init', 'mrdemonwolf_register_service_cpt' );
 
+// The portfolio page owns /portfolio/. Keep Divi's unused project archive out
+// of Rank Math's sitemap while retaining every individual project page.
+add_filter(
+	'rank_math/sitemap/post_type_archive_link',
+	static function ( $archive_url, $post_type ) {
+		return 'project' === $post_type ? false : $archive_url;
+	},
+	10,
+	2
+);
+
 // Add custom image field
 function mrdemonwolf_service_add_metabox() {
 	add_meta_box(
