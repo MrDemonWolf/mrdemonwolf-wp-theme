@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
+This file provides guidance to coding agents working in this repository.
 
 ## What This Repo Is
 
@@ -58,6 +58,7 @@ mrdemonwolf-wp-theme/
 │   └── apply-divi-*.php, attach-theme-builder.php, fix-svg-dimensions.php
 ├── tools/                     # Rebrand transform, tests, guards, parity check
 ├── tests/                     # update-check self test
+├── docs/install.html          # Installation runbook
 ├── build.sh                   # Build script
 ├── TODO.md                    # Import & setup checklist
 └── AGENTS.md                  # This file

@@ -1,0 +1,928 @@
+<title>MrDemonWolf Theme Runbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+:root {
+  --ink:        #0c1e21;
+  --body:       #364e52;
+  --muted:      #6a8386;
+  --accent:     #157777;
+  --accent-2:   #1e8a8a;
+  --ground:     #eef2f2;
+  --card:       #ffffff;
+  --panel:      #dfeaea;
+  --line:       #c6d7d7;
+  --danger:     #a33325;
+  --danger-bg:  #fbecea;
+  --danger-line:#e3b3ab;
+  --code-bg:    #0c1e21;
+  --code-fg:    #d6e6e6;
+  --shadow:     0 1px 2px rgba(12,30,33,.06), 0 6px 20px rgba(12,30,33,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink:        #e8f1f1;
+    --body:       #b3c8c9;
+    --muted:      #7d9698;
+    --accent:     #52c7c7;
+    --accent-2:   #6fd6d6;
+    --ground:     #0b1a1d;
+    --card:       #132a2e;
+    --panel:      #183338;
+    --line:       #26454a;
+    --danger:     #ff9483;
+    --danger-bg:  #2a1613;
+    --danger-line:#6b2f27;
+    --code-bg:    #061214;
+    --code-fg:    #cfe3e3;
+    --shadow:     0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"] {
+  --ink:        #e8f1f1;
+  --body:       #b3c8c9;
+  --muted:      #7d9698;
+  --accent:     #52c7c7;
+  --accent-2:   #6fd6d6;
+  --ground:     #0b1a1d;
+  --card:       #132a2e;
+  --panel:      #183338;
+  --line:       #26454a;
+  --danger:     #ff9483;
+  --danger-bg:  #2a1613;
+  --danger-line:#6b2f27;
+  --code-bg:    #061214;
+  --code-fg:    #cfe3e3;
+  --shadow:     0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--body);
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 96px; }
+
+/* ---------- sticky progress ---------- */
+
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.bar-in {
+  max-width: 880px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.bar-label {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700; font-size: 14px; color: var(--ink);
+  letter-spacing: .01em; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  flex: 1 1 180px; height: 8px; border-radius: 99px;
+  background: var(--line); overflow: hidden; min-width: 120px;
+}
+.fill {
+  height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width .25s ease;
+}
+.reset {
+  font: 500 13px/1 "Instrument Sans", system-ui, sans-serif;
+  color: var(--muted); background: none;
+  border: 1px solid var(--line); border-radius: 7px;
+  padding: 7px 11px; cursor: pointer;
+}
+.reset:hover { color: var(--ink); border-color: var(--accent); }
+.reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- masthead ---------- */
+
+header.mast { padding: 48px 0 8px; }
+.eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 14px;
+}
+h1 {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800; font-size: clamp(2.1rem, 6vw, 3.1rem);
+  line-height: 1.02; letter-spacing: -.025em;
+  color: var(--ink); margin: 0 0 16px; text-wrap: balance;
+}
+.lede { font-size: 1.05rem; max-width: 62ch; margin: 0 0 6px; }
+.lede strong { color: var(--ink); font-weight: 600; }
+
+.facts {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0;
+  list-style: none; padding: 0;
+}
+.facts li {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px; color: var(--body);
+  border: 1px solid var(--line); border-radius: 99px;
+  padding: 5px 11px; background: var(--card);
+}
+
+/* ---------- section headings ---------- */
+
+h2 {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700; font-size: 1.35rem; letter-spacing: -.015em;
+  color: var(--ink); margin: 56px 0 4px; text-wrap: balance;
+}
+h2 .h2-sub {
+  display: block; font-family: "Instrument Sans", system-ui, sans-serif;
+  font-weight: 400; font-size: .88rem; color: var(--muted);
+  letter-spacing: 0; margin-top: 4px;
+}
+.rule { height: 1px; background: var(--line); margin: 14px 0 22px; border: 0; }
+
+/* ---------- step cards ---------- */
+
+.steps { display: flex; flex-direction: column; gap: 14px; }
+
+.step {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 18px 20px 20px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  transition: opacity .2s ease, border-color .2s ease;
+}
+.step.danger { border-color: var(--danger-line); background: var(--danger-bg); }
+.step.done { opacity: .5; }
+.step.done .step-title { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+.box {
+  grid-row: 1 / span 2;
+  appearance: none; -webkit-appearance: none;
+  width: 24px; height: 24px; margin: 2px 0 0; flex: none;
+  border: 2px solid var(--line); border-radius: 7px;
+  background: transparent; cursor: pointer; position: relative;
+}
+.box:hover { border-color: var(--accent); }
+.box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.box:checked { background: var(--accent); border-color: var(--accent); }
+.box:checked::after {
+  content: ""; position: absolute; inset: 0;
+  background: no-repeat center/13px 13px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8.5l4 4 7-9'/%3E%3C/svg%3E");
+}
+
+.step-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px; font-weight: 600; color: var(--accent);
+  letter-spacing: .08em;
+}
+.step.danger .num { color: var(--danger); }
+.step-title {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700; font-size: 1.04rem; color: var(--ink);
+  letter-spacing: -.01em; margin: 0;
+}
+.where {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--line); border-radius: 99px;
+  padding: 3px 8px; color: var(--muted); white-space: nowrap;
+}
+.where.ui { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.where.cli { color: var(--ink); background: var(--panel); }
+.mins {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px; color: var(--muted); margin-left: auto; white-space: nowrap;
+}
+.step-body { grid-column: 2; display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.step-body p { margin: 0; max-width: 62ch; }
+.step-body ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+
+kbd, .ui-path {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .86em; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 5px; padding: 1px 5px;
+}
+p code, li code, td code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .86em; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-radius: 5px; padding: 1px 5px;
+}
+
+/* ---------- code blocks ---------- */
+
+.cmd { position: relative; }
+.cmd pre {
+  margin: 0; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  border-radius: 9px; padding: 14px 52px 14px 16px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px; line-height: 1.65;
+}
+.copy {
+  position: absolute; top: 8px; right: 8px;
+  font: 600 10px/1 "JetBrains Mono", monospace;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: #9fc0c0; background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.14); border-radius: 6px;
+  padding: 6px 8px; cursor: pointer;
+}
+.copy:hover { color: #fff; background: rgba(255,255,255,.16); }
+.copy:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+/* ---------- callouts ---------- */
+
+.note {
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border-radius: 0 8px 8px 0; padding: 11px 14px;
+  font-size: .93rem;
+}
+.note.warn { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, transparent); }
+.note b { color: var(--ink); }
+.note.warn b { color: var(--danger); }
+
+/* ---------- details ---------- */
+
+details {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; overflow: hidden;
+}
+summary {
+  cursor: pointer; padding: 16px 20px; list-style: none;
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700; font-size: 1rem; color: var(--ink);
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: " ▸"; color: var(--accent); }
+details[open] summary::after { content: " ▾"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.details-in {
+  padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px;
+  border-top: 1px solid var(--line);
+}
+.details-in ol, .details-in ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.details-in p { margin: 0; max-width: 62ch; }
+
+/* ---------- tables ---------- */
+
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+td:first-child { color: var(--ink); font-weight: 500; }
+.files td:first-child {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .82rem; font-weight: 400; min-width: 240px;
+}
+.files td:nth-child(2) { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.tshoot td:first-child { min-width: 200px; }
+
+footer {
+  margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line);
+  font-size: .85rem; color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+@media (max-width: 560px) {
+  .step { padding: 16px; gap: 4px 12px; }
+  .mins { margin-left: 0; width: 100%; }
+}
+</style>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-label" id="count">0 / 12 done</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <button class="reset" id="reset" type="button">Start over</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">MrDemonWolf Divi child theme</p>
+  <h1>Import the site by hand</h1>
+  <p class="lede">Theme is already installed and active. What follows is the
+  <strong>manual import path</strong> — you drive the WordPress admin, and drop into the site
+  shell only for the four things the admin UI genuinely cannot do.</p>
+  <ul class="facts">
+    <li>~30 min</li>
+    <li>12 boxes</li>
+    <li>5 files to import</li>
+    <li>4 shell commands</li>
+    <li>checkmarks save automatically</li>
+  </ul>
+</header>
+
+<h2>The five files
+  <span class="h2-sub">All in <code>supplementary/</code>. You do not need anything else.</span>
+</h2>
+<hr class="rule">
+
+<div class="cmd"><pre>open ~/Developer/mrdemonwolf/mrdemonwolf-wp-theme/supplementary</pre><button class="copy" type="button">Copy</button></div>
+
+<div class="tbl-scroll" style="margin-top:14px">
+<table class="files">
+  <thead><tr><th>File</th><th>Size</th><th>Handled in step</th></tr></thead>
+  <tbody>
+    <tr><td>MrDemonWolf Divi Theme Options.json</td><td>4 KB</td><td>04 — shell</td></tr>
+    <tr><td>MrDemonWolf Divi Theme Customizer Settings.json</td><td>8 KB</td><td>04 — shell</td></tr>
+    <tr><td>MrDemonWolf Divi Theme Builder Layouts.json</td><td>340 KB</td><td>05 — Divi Library</td></tr>
+    <tr><td>All Content.xml</td><td>1.4 MB</td><td>06 — Tools → Import</td></tr>
+    <tr><td>MrDemonWolf Divi Theme Builder Templates.json</td><td>5.5 MB</td><td>07 — presets only</td></tr>
+    <tr><td>media/ &nbsp;<i>(86 files, 25 SVG)</i></td><td>—</td><td>09 — import-media.sh</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note warn" style="margin-top:14px"><b>The media folder is not optional, and the
+importer's attachment checkbox is a trap.</b> The exports reference their media as absolute
+<code>raw.githubusercontent.com</code> URLs — 411 of them in <code>All Content.xml</code>, and
+another <b>274 inside the JSON exports</b> (252 Templates, 21 Layouts, 1 Options). The WordPress
+importer only rewrites URLs in imported <i>post content</i>; it never touches
+<code>wp_options</code> or Divi builder payloads, so those 274 keep hotlinking GitHub forever.
+Step 09 imports from disk and rewrites all of them. Leave the checkbox off in step 06.</div>
+
+<h2>Get ready
+  <span class="h2-sub">Two minutes, then the imports run without interruption.</span>
+</h2>
+<hr class="rule">
+
+<div class="steps">
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s1" aria-labelledby="s1t">
+    <div class="step-head">
+      <span class="num">01</span>
+      <p class="step-title" id="s1t">Theme installed and active</p>
+      <span class="where cli">shell</span>
+      <span class="mins">done</span>
+    </div>
+    <div class="step-body">
+      <p>Confirm, then tick this off:</p>
+      <div class="cmd"><pre>wp theme list --status=active --field=name</pre><button class="copy" type="button">Copy</button></div>
+      <p>Must print <code>mrdemonwolf</code>.</p>
+      <div class="note"><b>Local copies, it does not symlink.</b> The folder under
+      <code>wp-content/themes/</code> is a <i>copy</i>. Later edits in the repo do not reach the
+      site until you reinstall the zip.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s2" aria-labelledby="s2t">
+    <div class="step-head">
+      <span class="num">02</span>
+      <p class="step-title" id="s2t">Install the two required plugins</p>
+      <span class="where cli">shell</span>
+      <span class="mins">1 min</span>
+    </div>
+    <div class="step-body">
+      <div class="cmd"><pre>wp plugin install svg-support wordpress-importer --activate</pre><button class="copy" type="button">Copy</button></div>
+      <ul>
+        <li><b>SVG Support</b> — 25 of the 86 media files are SVG. Without it every SVG upload
+        fails silently with "not allowed to upload this file type".</li>
+        <li><b>WordPress Importer</b> — reads <code>All Content.xml</code> in step 06.</li>
+      </ul>
+      <div class="note"><b>WP Reset is not needed</b> on this path. It only exists to give
+      <code>install.sh</code> a clean slate; you are importing by hand onto a site you control.</div>
+      <p><b>Deactivate these until the import is finished</b> if they are on this site:</p>
+      <ul>
+        <li><code>litespeed-cache</code> — serves stale HTML mid-import, so you end up debugging
+        the cache instead of the site.</li>
+        <li><code>super-progressive-web-apps</code> — its service worker caches assets in the
+        browser and survives a hard refresh. The worst thing to have running while checking
+        whether step 09 fixed the logos.</li>
+      </ul>
+      <div class="note warn"><b>Rank Math and the theme both emit BreadcrumbList JSON-LD.</b>
+      <code>seo-by-rank-math</code> outputs its own; so does
+      <code>mrdemonwolf_breadcrumbs_schema()</code>. Running both puts duplicate schema on every
+      page. Pick one — disable Rank Math's breadcrumb schema, or drop the
+      <code>[mrdemonwolf_breadcrumbs]</code> shortcode. Settle it after the site is up.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s3" aria-labelledby="s3t">
+    <div class="step-head">
+      <span class="num">03</span>
+      <p class="step-title" id="s3t">Set permalinks — before anything is imported</p>
+      <span class="where ui">wp admin</span>
+      <span class="mins">1 min</span>
+    </div>
+    <div class="step-body">
+      <p><span class="ui-path">Settings → Permalinks</span> → Custom Structure:</p>
+      <div class="cmd"><pre>/blog/%postname%/</pre><button class="copy" type="button">Copy</button></div>
+      <p>Every internal link in the exports assumes this. Setting it after the import means
+      re-saving permalinks and hoping nothing cached the old shape.</p>
+      <div class="note">The <code>service</code> post type registers with
+      <code>with_front =&gt; false</code> precisely so it survives this structure — otherwise the
+      archive lands at <code>/blog/services/</code>.</div>
+    </div>
+  </div>
+
+</div>
+
+<h2>Import, in this order
+  <span class="h2-sub">Each import references what the previous one created. Do not reorder.</span>
+</h2>
+<hr class="rule">
+
+<div class="steps">
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s4" aria-labelledby="s4t">
+    <div class="step-head">
+      <span class="num">04</span>
+      <p class="step-title" id="s4t">Theme options, customizer and global colors</p>
+      <span class="where cli">shell</span>
+      <span class="mins">1 min</span>
+    </div>
+    <div class="step-body">
+      <div class="cmd"><pre>cd ~/Developer/mrdemonwolf/mrdemonwolf-wp-theme/supplementary
+MDW_SUPP="$PWD" wp eval-file apply-divi-options.php</pre><button class="copy" type="button">Copy</button></div>
+      <p>This one command replaces <b>two</b> admin imports — the Theme Options JSON and the
+      Customizer Settings JSON. It reads both files and merges them into Divi's single
+      <code>et_divi</code> option row, customizer second so it wins on overlap.</p>
+      <div class="note warn"><b>Why not do these two in the UI.</b> Divi keeps its global colors
+      <i>inside</i> <code>et_divi</code>, so <code>et_get_option('et_global_colors')</code> reads
+      <code>et_divi['et_global_colors']</code> — a standalone <code>et_global_colors</code> row is
+      never read. The script lifts the colors out of the customizer file and writes them into the
+      right place. Get this wrong and every <code>--gcid-*</code> variable resolves to nothing;
+      <code>style.css</code> references them with <b>no fallback</b>, so the site renders unstyled.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s5" aria-labelledby="s5t">
+    <div class="step-head">
+      <span class="num">05</span>
+      <p class="step-title" id="s5t">Divi Library ← Layouts.json</p>
+      <span class="where ui">wp admin</span>
+      <span class="mins">2 min</span>
+    </div>
+    <div class="step-body">
+      <p><span class="ui-path">Divi → Divi Library → Import &amp; Export → Import</span>, upload
+      <code>MrDemonWolf Divi Theme Builder Layouts.json</code>.</p>
+      <div class="note warn"><b>Divi Library, not Theme Builder.</b> Despite the filename this is a
+      library export — it creates the <code>et_pb_layout</code> posts that the Theme Builder
+      templates and pages pull in. They are <i>not</i> in <code>All Content.xml</code>, so skipping
+      this leaves templates referencing layouts that do not exist.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s6" aria-labelledby="s6t">
+    <div class="step-head">
+      <span class="num">06</span>
+      <p class="step-title" id="s6t">All Content.xml — the big one</p>
+      <span class="where ui">wp admin</span>
+      <span class="mins">10 min</span>
+    </div>
+    <div class="step-body">
+      <p><span class="ui-path">Tools → Import → WordPress</span>, upload
+      <code>All Content.xml</code>. Then:</p>
+      <ul>
+        <li>Assign the author to <b>your own admin user</b> (ID 1). The
+        <code>&lt;wp:comment_author&gt;</code> tags do not create users — they are comment
+        metadata only.</li>
+        <li><b>Leave "Download and import file attachments" UNTICKED.</b> Step 09 handles media,
+        off disk, and rewrites every URL. Tick it here and step 09 duplicates all 86 files.</li>
+      </ul>
+      <p>Brings 11 pages, 7 projects, 6 services, 9 Theme Builder templates and the
+      header/body/footer layouts. Fast, because it is not fetching images.</p>
+      <div class="note warn"><b>Why the two cannot both run.</b> <code>import-media.sh</code>
+      decides whether a file already exists by looking for a
+      <code>_mrdemonwolf_source_file</code> meta key it writes at import time — not the filename,
+      because WordPress renames collisions to <code>icon_home-1.svg</code>. WXR-imported
+      attachments have no such meta, so every one of them gets imported a second time. You end up
+      with 171 attachments, half of them orphaned. <code>install.sh</code> passes
+      <code>--skip=attachment</code> for exactly this reason.</div>
+      <div class="note"><b>Zero posts is correct here.</b> The blog posts are not theme content —
+      they live in the website repo at
+      <code>~/Developer/mrdemonwolf/website/docs/migration/blog/posts.xml</code> (64 posts, plus
+      images under <code>apps/website/public/media/blog/</code>). Import that file the same way if
+      you want them.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s7" aria-labelledby="s7t">
+    <div class="step-head">
+      <span class="num">07</span>
+      <p class="step-title" id="s7t">Module presets ← Templates.json</p>
+      <span class="where cli">shell</span>
+      <span class="mins">1 min</span>
+    </div>
+    <div class="step-body">
+      <div class="cmd"><pre>MDW_SUPP="$PWD" wp eval-file apply-divi-presets.php</pre><button class="copy" type="button">Copy</button></div>
+      <p>Pulls <b>only the global presets</b> out of the Templates JSON. The presets carry the
+      <code>mdw-</code> design classes — without them every module renders with no class and
+      <code>style.css</code> has nothing to hook onto.</p>
+      <div class="note warn"><b>Do not import this file through Theme Builder → Portability.</b>
+      Your nine <code>et_template</code> posts already arrived in step 06 from
+      <code>All Content.xml</code>. Importing the JSON as templates as well gives you every
+      template twice. The script exists to take the presets without the duplicates.</div>
+    </div>
+  </div>
+
+</div>
+
+<h2>Wire it up
+  <span class="h2-sub">Three things with no admin-UI equivalent. Each is one line.</span>
+</h2>
+<hr class="rule">
+
+<div class="steps">
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s8" aria-labelledby="s8t">
+    <div class="step-head">
+      <span class="num">08</span>
+      <p class="step-title" id="s8t">Attach the Theme Builder templates</p>
+      <span class="where cli">shell</span>
+      <span class="mins">1 min</span>
+    </div>
+    <div class="step-body">
+      <div class="cmd"><pre>wp eval-file attach-theme-builder.php</pre><button class="copy" type="button">Copy</button></div>
+      <p>A WXR import creates the <code>et_template</code> posts but not the repeating
+      <code>_et_template</code> meta on Divi's container post — and
+      <code>et_theme_builder_get_theme_builder_template_ids()</code> reads only that meta.</p>
+      <div class="note warn"><b>Symptom if you skip it:</b> the Theme Builder screen looks
+      populated, every template is listed, and not one of them applies to the front end. There is
+      no button in the admin that fixes this.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s9" aria-labelledby="s9t">
+    <div class="step-head">
+      <span class="num">09</span>
+      <p class="step-title" id="s9t">Media — import and relink</p>
+      <span class="where cli">shell</span>
+      <span class="mins">4 min</span>
+    </div>
+    <div class="step-body">
+      <div class="cmd"><pre>./import-media.sh</pre><button class="copy" type="button">Copy</button></div>
+      <p>Three jobs in one script. Sideloads all 86 files from <code>media/</code> — off disk, no
+      network. Tags each with <code>_mrdemonwolf_source_file</code> so a re-run reuses instead of
+      duplicating. Then per file runs</p>
+      <div class="cmd"><pre>wp search-replace "$remote" "$local_url" --precise</pre><button class="copy" type="button">Copy</button></div>
+      <p>which rewrites every GitHub URL to the local one across the whole database — including
+      the 274 baked into the JSON exports that the WordPress importer cannot reach.
+      <code>--precise</code> is what keeps serialized options and Divi builder payloads from
+      having their length prefixes corrupted.</p>
+      <p>Expect a closing line like <code>imported 86, reused 0, rewrote N reference(s)</code>.</p>
+      <div class="note"><b>It runs <code>fix-svg-dimensions.php</code> for you</b> at the end.
+      WordPress cannot read SVG dimensions, so it stores all 25 at 0×0; Divi then stamps
+      <code>width="0"</code> and a <code>0w</code> srcset, and its own
+      <code>img[src*=".svg"]{width:auto}</code> rule collapses them to nothing. The script
+      backfills from each file's <code>viewBox</code>, then deletes the postmeta rows matching
+      <code>%et_builder%cache%</code> and <code>_et_builder_module_features%</code> — Divi's Post
+      Features cache, which memoises attachment dimensions and survives both
+      <code>rm -rf et-cache/*</code> and <code>wp cache flush</code>. This is the bug that shipped
+      invisible logos in a tagged release.</div>
+      <div class="note warn"><b>Runs as an administrator on purpose.</b> SVG Support gates uploads
+      on a user capability and WP-CLI runs as no user by default, so without it all 25 SVGs fail
+      silently with "not allowed to upload this file type". The script picks the first
+      administrator; override with <code>WP_USER=1 ./import-media.sh</code>.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s10" aria-labelledby="s10t">
+    <div class="step-head">
+      <span class="num">10</span>
+      <p class="step-title" id="s10t">Front page, posts page, menu</p>
+      <span class="where ui">wp admin</span>
+      <span class="mins">3 min</span>
+    </div>
+    <div class="step-body">
+      <ul>
+        <li><span class="ui-path">Settings → Reading</span> → <b>A static page</b>; Homepage
+        <b>Home</b>, Posts page <b>Blog</b>.</li>
+        <li><span class="ui-path">Appearance → Menus</span> → assign the main menu to
+        <b>Primary Menu</b>.</li>
+        <li>Delete the stock <b>Hello World</b>, <b>Sample Page</b> and the Privacy Policy draft
+        if they are still around.</li>
+      </ul>
+      <p>Then re-save <span class="ui-path">Settings → Permalinks</span> once to flush rewrites.</p>
+    </div>
+  </div>
+
+</div>
+
+<h2>Finish
+  <span class="h2-sub">Check it, then connect the one external service.</span>
+</h2>
+<hr class="rule">
+
+<div class="steps">
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s11" aria-labelledby="s11t">
+    <div class="step-head">
+      <span class="num">11</span>
+      <p class="step-title" id="s11t">Look at the site</p>
+      <span class="where ui">browser</span>
+      <span class="mins">3 min</span>
+    </div>
+    <div class="step-body">
+      <p>Hard-refresh first (<kbd>⌘⇧R</kbd>) — the child stylesheet cache-busts on theme version,
+      so a stale sheet looks exactly like a broken one. Then:</p>
+      <ul>
+        <li>Homepage is <b>Home</b>, styled, not a bare post list.</li>
+        <li>Header and footer logos are <b>visible</b> — if either is missing, step 09 did not
+        take.</li>
+        <li><code>/blog/</code>, <code>/services/</code> and a project page all load.</li>
+        <li>Colors look right. Flat grey means the global colors from step 04 did not land.</li>
+      </ul>
+      <p>Optional, compares all 11 pages against the reference render:</p>
+      <div class="cmd"><pre>cd ~/Developer/mrdemonwolf/mrdemonwolf-wp-theme
+node tools/check-parity.js</pre><button class="copy" type="button">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <input class="box" type="checkbox" id="s12" aria-labelledby="s12t">
+    <div class="step-head">
+      <span class="num">12</span>
+      <p class="step-title" id="s12t">Connect the newsletter account</p>
+      <span class="where ui">wp admin</span>
+      <span class="mins">3 min</span>
+    </div>
+    <div class="step-body">
+      <p><span class="ui-path">Divi → Theme Options → API → Email Account</span>. Add a Brevo
+      (Sendinblue) account named exactly:</p>
+      <div class="cmd"><pre>MrDemonWolf</pre><button class="copy" type="button">Copy</button></div>
+      <div class="note warn"><b>The name is load-bearing.</b> Divi hides the entire footer signup
+      form — inputs and all, no error message — when the account name in the module does not
+      resolve. The theme ships that exact placeholder so the form renders at all. Rename the
+      account and you must edit the module to match.</div>
+      <p>Until a real Brevo key is in there the fields display but submissions go nowhere.</p>
+    </div>
+  </div>
+
+</div>
+
+<h2>What the theme itself does
+  <span class="h2-sub">The Service CPT is about a fifth of it. Divi owns <code>project</code>.</span>
+</h2>
+<hr class="rule">
+
+<div class="tbl-scroll">
+<table>
+  <thead><tr><th>Area</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Self-updater</td>
+      <td><code>functions.php:522–603</code>. Fetches GitHub releases, hooks
+      <code>update_themes_github.com</code>, forces a check on the Updates screen, clears its
+      cache on upgrade and theme switch. This is why updates arrive under Appearance → Themes
+      with no plugin involved.</td>
+    </tr>
+    <tr>
+      <td>Breadcrumbs + schema</td>
+      <td><code>functions.php:308–440</code>. Trail builder, primary-term resolution per
+      taxonomy, and BreadcrumbList JSON-LD output. Exposed as
+      <code>[mrdemonwolf_breadcrumbs]</code>. Branches on Divi's <code>project</code> type but
+      does not register it.</td>
+    </tr>
+    <tr>
+      <td>Service CPT</td>
+      <td><code>functions.php:186–303</code>. Registration (slug <code>services</code>), an Icon
+      metabox storing a URL in <code>_mrdemonwolf_service_image</code>, admin JS wiring the media
+      library, save handler. The only post type this theme owns.</td>
+    </tr>
+    <tr>
+      <td>Two more shortcodes</td>
+      <td><code>[mrdemonwolf_tags]</code> and <code>[mrdemonwolf_social_share]</code>.</td>
+    </tr>
+    <tr>
+      <td>Assets + cache-busting</td>
+      <td>Enqueues Divi's parent stylesheet, bundles Magnific Popup 1.1.0, versions
+      <code>script.js</code> by <code>filemtime</code>, and filters <code>style_loader_src</code>
+      to cache-bust the child sheet.</td>
+    </tr>
+    <tr>
+      <td>Cleanup mu-plugin</td>
+      <td><code>functions.php:65–181</code>. On theme switch it writes
+      <code>mu-plugins/mdw-cleanup-notice.php</code>, which offers a one-time "clean up theme
+      data" notice with an AJAX handler behind it, then deletes itself.</td>
+    </tr>
+    <tr>
+      <td>Small hardening</td>
+      <td>Strips the WP version from <code>the_generator</code>, blanks
+      <code>login_errors</code>, disables year/month upload folders on activation.</td>
+    </tr>
+    <tr>
+      <td><code>script.js</code> — 66 lines</td>
+      <td>Accordion close behavior on Divi toggles, Magnific Popup init for
+      <code>.mdw-video-popup</code>, and a <code>no-featured-image</code> class on blog loop items
+      so CSS can style the fallback.</td>
+    </tr>
+    <tr>
+      <td><code>style.css</code> — 1451 lines</td>
+      <td>The entire visual layer every <code>mdw-</code> class in the exports hooks into. Nothing
+      renders as designed without it. Plus 8 SVG icons in <code>assets/</code> that CSS
+      pseudo-elements reference.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>When something goes wrong
+  <span class="h2-sub">The failures that actually happen, and what each one means.</span>
+</h2>
+<hr class="rule">
+
+<div class="tbl-scroll">
+<table class="tshoot">
+  <thead><tr><th>What you see</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Site renders totally unstyled</td>
+      <td>Global colors did not land. Re-run step 04 — <code>style.css</code> references every
+      <code>--gcid-*</code> variable with no fallback.</td>
+    </tr>
+    <tr>
+      <td>Modules look plain, no design classes</td>
+      <td>Presets missing. Re-run step 07.</td>
+    </tr>
+    <tr>
+      <td>Templates listed but nothing applies</td>
+      <td>Step 08. The <code>_et_template</code> container meta was never written.</td>
+    </tr>
+    <tr>
+      <td>Header or footer logo invisible / zero height</td>
+      <td>Step 09. SVGs imported at 0×0 and Divi stamped <code>width="0"</code>.</td>
+    </tr>
+    <tr>
+      <td>Fixed an image, page still shows the old one</td>
+      <td>Divi's Post Features cache lives in postmeta and survives both
+      <code>rm -rf et-cache/*</code> and <code>wp cache flush</code>. Step 09 is what clears it.</td>
+    </tr>
+    <tr>
+      <td>Every Theme Builder template appears twice</td>
+      <td>Templates.json was imported through Theme Builder → Portability on top of
+      <code>All Content.xml</code>. Delete the duplicates; use step 07 instead.</td>
+    </tr>
+    <tr>
+      <td>Pages reference layouts that do not exist</td>
+      <td>Step 05 was skipped, or went to Theme Builder instead of Divi Library.</td>
+    </tr>
+    <tr>
+      <td>Footer form shows a heading but no fields</td>
+      <td>Step 12. The email account name does not resolve.</td>
+    </tr>
+    <tr>
+      <td>Images load, but from <code>githubusercontent.com</code></td>
+      <td>Step 09 was skipped. The exports hardcode raw GitHub URLs; only
+      <code>import-media.sh</code> rewrites them. Works today because the repo is public — dies
+      the moment it isn't.</td>
+    </tr>
+    <tr>
+      <td>171 attachments instead of 86</td>
+      <td>You ticked "Download and import file attachments" in step 06 <i>and</i> ran step 09.
+      Delete all attachments and redo 06 with the box off.</td>
+    </tr>
+    <tr>
+      <td>Media filenames come back as <code>name-1.png</code></td>
+      <td>Leftover uploads from a previous run. Clear <code>wp-content/uploads/</code> before
+      re-importing.</td>
+    </tr>
+    <tr>
+      <td><code>wp db query</code> does nothing</td>
+      <td>You are not in Local's site shell. Local's shell puts its own <code>mysql</code> binary
+      on PATH; a hand-rolled <code>wp</code> wrapper does not. Confirm with
+      <code>wp --info</code> — it should print a <b>MySQL binary</b> path.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>The scripted path
+  <span class="h2-sub">What you are choosing not to do. Kept here for a full rebuild.</span>
+</h2>
+<hr class="rule">
+
+<details>
+  <summary>One command instead of steps 03–10</summary>
+  <div class="details-in">
+    <p><code>supplementary/install.sh</code> does everything above in the order Divi needs, then
+    removes WordPress stock content, sets the front page and menu, and clears caches.</p>
+    <div class="cmd"><pre>cd ~/Developer/mrdemonwolf/mrdemonwolf-wp-theme
+./supplementary/install.sh</pre><button class="copy" type="button">Copy</button></div>
+    <p><b>It resets the database first.</b> Keeps your admin user, active theme and active
+    plugins; drops everything else. Variants:</p>
+    <div class="cmd"><pre># also import the 64 real blog posts + portfolio from the website repo
+WITH_CONTENT=1 ./supplementary/install.sh
+
+# import on top of what is already there, no database wipe
+NO_RESET=1 ./supplementary/install.sh</pre><button class="copy" type="button">Copy</button></div>
+    <p><b>Where WP Reset comes in.</b> The script prefers <code>wp reset reset</code> and falls
+    back to <code>wp site empty</code> when the plugin is absent. The gap is
+    <code>wp_options</code>: <code>wp site empty</code> truncates posts, terms and taxonomies but
+    leaves options untouched, so Divi's stale theme-options and Theme Builder assignment rows
+    survive pointing at post IDs that no longer exist. Harmless on a first install, and the
+    source of "one template mysteriously did not attach" on a re-run.</p>
+  </div>
+</details>
+
+<footer>
+  Read from <code>supplementary/install.sh</code>, <code>apply-divi-options.php</code>,
+  <code>apply-divi-presets.php</code>, <code>apply-divi-layouts.php</code>,
+  <code>attach-theme-builder.php</code>, <code>fix-svg-dimensions.php</code> and
+  <code>theme/functions.php</code>. Checkbox state is stored in this browser only.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var KEY = "mdw-install-checklist-v2";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".box"));
+  var count = document.getElementById("count");
+  var fill = document.getElementById("fill");
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function save(state) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function paint() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      b.closest(".step").classList.toggle("done", b.checked);
+      if (b.checked) done++;
+    });
+    count.textContent = done + " / " + boxes.length + " done";
+    fill.style.width = (done / boxes.length * 100) + "%";
+  }
+
+  var state = load();
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.id];
+    b.addEventListener("change", function () {
+      var s = load();
+      s[b.id] = b.checked;
+      save(s);
+      paint();
+    });
+  });
+  paint();
+
+  document.getElementById("reset").addEventListener("click", function () {
+    save({});
+    boxes.forEach(function (b) { b.checked = false; });
+    paint();
+  });
+
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.parentNode.querySelector("pre").innerText;
+      var ok = function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function () { btn.textContent = "Failed"; });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) { btn.textContent = "Failed"; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
